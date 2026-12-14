@@ -1,0 +1,3 @@
+model,resumes_done,total_s,calls,avg_call_s,slowest_call_s,failed_calls,unverified_claims,avg_score,shortlist_overlap,error
+offline,11/12,0.0,3,0.0,0.0,0,0,49.3,3/3,
+offline,11/12,0.0,3,0.0,0.0,0,0,49.3,3/3,

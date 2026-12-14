@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HML Resume Screening</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="auth">
+<aside class="brand-panel">
+  <div class="logo-badge"><img src="/static/logo.png" alt="Harrisons Malayalam Limited"></div>
+  <svg class="hills" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C150 50 300 84 450 56S800 70 1000 40V200H0Z" fill="#2c8a63" opacity=".6"/><path d="M0 140C160 108 320 134 520 112S850 124 1000 104V200H0Z" fill="#2F6B4A"/><path d="M0 176C200 156 440 172 640 158S900 168 1000 160V200H0Z" fill="#1d4d37"/></svg>
+</aside>
+<main class="auth-main">
+<form class="login" method="post" action="/login">
+  <h1>Sign in</h1>
+  <label>Username <input name="username" autocomplete="username" required autofocus></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <p class="error" role="alert">{{ERROR}}</p>
+  <button class="primary wide" type="submit">Sign in</button>
+  <p class="muted small">Uploaded resumes are deleted from the server when you export, sign out or go idle.</p>
+</form>
+</main></body></html>

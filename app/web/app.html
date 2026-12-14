@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HML Resume Screening</title><link rel="stylesheet" href="/static/style.css"></head>
+<body data-maxfiles="{{MAXFILES}}" data-maxmb="{{MAXMB}}">
+<header class="top">
+  <a class="brand" href="/"><img src="/static/logo.png" alt="Harrisons Malayalam Limited"><span class="sep"></span><strong>Resume Screening</strong></a>
+  <span class="grow"></span>
+  <button class="cop-btn" id="cop-open" type="button" aria-controls="copilot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Ask Copilot<kbd>/</kbd></button>
+  {{SIGNOUT}}
+</header>
+
+<section class="hero"><div class="hero-in">
+  <ol class="steps" id="steps">
+    <li data-go="s-job"><b>1</b>Role</li><li data-go="s-up"><b>2</b>Resumes</li>
+    <li data-go="s-run"><b>3</b>Screen</li><li data-go="s-res"><b>4</b>Results</li>
+  </ol>
+</div>
+<svg class="hills" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C150 12 300 30 450 18S800 24 1000 10V60H0Z" fill="#fff" opacity=".10"/><path d="M0 46C170 30 330 44 520 34S850 38 1000 30V60H0Z" fill="#fff" opacity=".12"/></svg>
+</section>
+
+<div class="work">
+<main>
+<section class="card" id="s-job"><h2><span class="num">1</span>The role</h2>
+  <div class="row"><label class="grow">Job description (PDF, Word or text)<input type="file" id="jd-file" accept=".pdf,.docx,.txt"></label>
+    <button id="jd-read">Read it</button></div>
+  <label>or paste it here<textarea id="jd-text" rows="3"></textarea></label>
+  <p class="muted" id="jd-note"></p>
+  <div class="grid">
+    <label>Job title<input id="title" maxlength="80"></label>
+    <label>How many to shortlist<input id="n" type="number" min="1" max="100" value="10"></label>
+    <label>Minimum years of experience<input id="years" type="number" min="0" max="50" value="0"></label>
+    <label>Minimum education<select id="edu"><option value="">Any</option><option value="diploma">Diploma</option>
+      <option value="bachelor">Bachelor's</option><option value="master">Master's</option><option value="doctorate">Doctorate</option></select></label>
+  </div>
+  <label>Important skills, must have (comma separated)<input id="must" placeholder="Team leadership, Safety compliance"></label>
+  <label>Nice to have (comma separated)<input id="nice" placeholder="Malayalam, Tea plucking schedules"></label>
+</section>
+
+<section class="card" id="s-up"><h2><span class="num">2</span>The resumes</h2>
+  <label class="drop" id="drop"><strong>Choose or drop resumes here</strong><span>PDF, Word or text &middot; up to <span id="lim"></span> files</span>
+    <input type="file" id="files" multiple accept=".pdf,.docx,.txt"></label>
+  <div class="bar"><div id="up-bar"></div></div>
+  <div class="row"><p class="muted grow" id="up-note">No resumes uploaded.</p>
+    <button class="danger hidden" id="remove-all">Remove all resumes</button></div>
+  <ul class="errors" id="up-errors"></ul>
+</section>
+
+<section class="card" id="s-run"><h2><span class="num">3</span>Screen</h2>
+  <div class="row"><button class="primary" id="run">Screen resumes</button><span class="muted grow" id="run-note"></span></div>
+  <div class="bar"><div id="run-bar"></div></div>
+  <p class="error" id="run-error" role="alert"></p>
+</section>
+
+<section class="card hidden" id="s-res"><h2><span class="num">4</span>Results</h2>
+  <div class="stats" id="stats"></div>
+  <div class="row tools">
+    <div class="seg" role="group" aria-label="Which candidates to show"><button type="button" id="seg-short" class="on">Shortlisted <span id="n-short"></span></button><button type="button" id="seg-all">All candidates <span id="n-all"></span></button></div>
+    <span class="grow"></span>
+    <button id="zip">Original resumes (ZIP)</button>
+    <button class="primary" id="pdf">Export shortlist (PDF) and clear data</button>
+    <button class="danger" id="clear">Clear now</button></div>
+  <p class="muted small">Exporting downloads the PDF, then deletes every uploaded file from the server.</p>
+  <div id="cards"></div>
+</section>
+</main>
+
+<aside class="copilot" id="copilot" aria-label="Copilot">
+  <div class="cop-head">
+    <span class="cop-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span>
+    <span class="grow"><strong>Copilot</strong></span>
+    <button class="cop-close" id="cop-close" type="button" aria-label="Close Copilot">&times;</button>
+  </div>
+  <div id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="ask" id="chat-form" autocomplete="off">
+    <input id="q" maxlength="1000" placeholder="Available after screening" disabled>
+    <button class="primary" id="send" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</aside>
+</div>
+<button class="fab" id="fab" type="button" aria-label="Open Copilot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></button>
+<div class="scrim" id="scrim"></div>
+<dialog class="dlg" id="mail-dlg" aria-labelledby="mail-title">
+  <form method="dialog" id="mail-form" autocomplete="off">
+    <div class="dlg-head"><h3 id="mail-title">Email candidate</h3><button class="cop-close" type="button" id="mail-x" aria-label="Close">&times;</button></div>
+    <label>To<input id="m-to" type="email" required maxlength="120"></label>
+    <p class="muted small" id="m-note"></p>
+    <div class="grid2"><label>Date<input id="m-date" type="date" required></label><label>Time<input id="m-time" type="time" required></label></div>
+    <label>Venue or meeting link (optional)<input id="m-where" maxlength="200"></label>
+    <label>Subject<input id="m-subj" maxlength="200"></label>
+    <label>Message<textarea id="m-body" rows="9" maxlength="3000"></textarea></label>
+    <div class="dlg-foot"><button type="button" id="m-cancel">Cancel</button>
+      <a class="btn" id="m-gmail" target="_blank" rel="noopener noreferrer" href="#">Open in Gmail</a>
+      <a class="btn primary" id="m-app" href="#">Open in email app</a></div>
+  </form>
+</dialog>
+<script src="/static/app.js"></script></body></html>
